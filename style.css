@@ -82,6 +82,8 @@ html {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    width: 100%;
 }
 
 body {
@@ -90,6 +92,8 @@ body {
     color: var(--text-primary);
     line-height: 1.6;
     overflow-x: hidden;
+    width: 100%;
+    position: relative;
 }
 
 a {
@@ -126,6 +130,7 @@ textarea {
     max-width: var(--container-max);
     margin: 0 auto;
     padding: 0 var(--container-pad);
+    width: 100%;
 }
 
 /* ---------- Section ---------- */
@@ -703,6 +708,7 @@ textarea {
     top: 0;
     left: 0;
     right: 0;
+    width: 100%;
     z-index: 1000;
     padding: 16px 0;
     transition: all var(--transition-base);
@@ -3082,9 +3088,10 @@ textarea {
 
     .robot-chat {
         width: calc(100vw - 40px);
-        right: -10px;
-        bottom: 76px;
+        right: 0;
+        bottom: 70px;
         max-height: 450px;
+        transform-origin: bottom right;
     }
 
     .robot-chat-messages {
