@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITHUB Solutions — Автоматизация бизнеса и ИИ-решения</title>
+    <meta name="description"
+        content="ITHUB Solutions — лидер в области цифровой трансформации и автоматизации бизнес-процессов с использованием ИИ. Разработка сложных систем и консалтинг.">
+    <meta name="keywords"
+        content="ITHUB Solutions, автоматизация бизнеса, ИИ решения, цифровая трансформация, внедрение нейросетей, CRM, ERP">
+    <meta name="author" content="ITHUB">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Manrope:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+    <!-- Swiper -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Interactive Particles Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- 3D Floating Shapes -->
+    <div class="floating-shapes" aria-hidden="true">
+        <div class="float-shape shape-cube">
+            <div class="cube">
+                <div class="face front"></div>
+                <div class="face back"></div>
+                <div class="face right"></div>
+                <div class="face left"></div>
+                <div class="face top"></div>
+                <div class="face bottom"></div>
+            </div>
+        </div>
+        <div class="float-shape shape-ring"></div>
+        <div class="float-shape shape-pyramid">
+            <div class="pyramid">
+                <div class="tri tri-1"></div>
+                <div class="tri tri-2"></div>
+                <div class="tri tri-3"></div>
+                <div class="tri tri-4"></div>
+            </div>
+        </div>
+        <div class="float-shape shape-diamond"></div>
+        <div class="float-shape shape-octahedron"></div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div id="cursor" class="cursor"></div>
+    <div id="cursor-follower" class="cursor-follower"></div>
+
+    <!-- Smooth scroll wrapper -->
+    <div id="smooth-wrapper">
+
+        <!-- Preloader -->
+        <div id="preloader" aria-hidden="true">
+            <div class="preloader-bg"></div>
+            <div class="preloader-inner">
+                <div class="preloader-tech-circle">
+                    <svg viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="48" fill="none" stroke="currentColor" stroke-width="1"
+                            stroke-dasharray="300" stroke-dashoffset="300"></circle>
+                    </svg>
+                </div>
+                <div class="preloader-logo">ITHUB</div>
+                <div class="preloader-bar">
+                    <div class="preloader-progress"></div>
+                </div>
+                <div class="preloader-status">Initializing System...</div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav id="navbar" class="navbar">
+            <div class="container nav-container">
+                <a href="#hero" class="nav-logo" aria-label="ITHUB Home">
+                    <span class="nav-logo-text">IT<span class="accent">HUB</span></span>
+                </a>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#about">Услуги</a></li>
+                    <li><a href="#directions">Решения</a></li>
+                    <li><a href="#stats">Экспертиза</a></li>
+                    <li><a href="#gallery">Достижения</a></li>
+                    <li><a href="#reviews">Отзывы</a></li>
+                    <li><a href="#apply" class="nav-cta">Консультация</a></li>
+                </ul>
+                <button class="nav-burger" id="navBurger" aria-label="Открыть меню" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-bg-text">AUTOMATION</div>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu Overlay -->
+        <div class="mobile-menu" id="mobileMenu">
+            <ul class="mobile-menu-links">
+                <li><a href="#about">Услуги</a></li>
+                <li><a href="#directions">Решения</a></li>
+                <li><a href="#stats">Экспертиза</a></li>
+                <li><a href="#gallery">Кейсы</a></li>
+                <li><a href="#reviews">Отзывы</a></li>
+                <li><a href="#apply" class="nav-cta">Консультация</a></li>
+            </ul>
+        </div>
+
+        <!-- ============================== -->
+        <!-- SECTION 1: Hero -->
+        <!-- ============================== -->
+        <section id="hero" class="hero">
+            <!-- Parallax Background Layers -->
+            <div class="hero-bg">
+                <div class="hero-gradient"></div>
+                <div class="hero-grid"></div>
+                <div class="hero-particles" id="heroParticles"></div>
+                <div class="parallax-shape shape-1" data-parallax="0.1"></div>
+                <div class="parallax-shape shape-2" data-parallax="0.2"></div>
+                <div class="parallax-shape shape-3" data-parallax="0.15"></div>
+                <div class="parallax-shape shape-4" data-parallax="0.4"></div>
+                <div class="hero-glow"></div>
+                <div class="hero-bg-text" data-parallax="0.1">FUTURE</div>
+            </div>
+            <div class="container hero-content">
+                <div class="hero-badge" data-animate="fade-up">
+                    <span class="badge-dot"></span>
+                    Digital Transformation 2026
+                </div>
+                <h1 class="hero-title" data-animate="fade-up" data-delay="0.1">
+                    Масштабируйте бизнес<br>
+                    <span class="gradient-text glitch" data-text="через мощь ИИ">через мощь ИИ</span>
+                </h1>
+                <p class="hero-subtitle" data-animate="fade-up" data-delay="0.2">
+                    ITHUB — это экосистема для автоматизации процессов и внедрения нейросетей.<br class="desktop-br">
+                    Мы создаём технологии, которые экономят время и увеличивают прибыль.
+                </p>
+                <div class="hero-actions" data-animate="fade-up" data-delay="0.3">
+                    <a href="#apply" class="btn btn-primary btn-lg">
+                        <span>Заказать консультацию</span>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M4.167 10h11.666M10 4.167L15.833 10 10 15.833" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </a>
+                    <a href="#about" class="btn btn-outline btn-lg">Наши услуги</a>
+                </div>
+                <div class="hero-stats-row" data-animate="fade-up" data-delay="0.4">
+                    <div class="hero-stat">
+                        <span class="hero-stat-number">500+</span>
+                        <span class="hero-stat-label">Проектов</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-number">40%</span>
+                        <span class="hero-stat-label">Экономии времени</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-number">150+</span>
+                        <span class="hero-stat-label">AI-агентов</span>
+                    </div>
+                </div>
+            </div>
+            <a href="#about" class="scroll-indicator" aria-label="Прокрутить вниз">
+                <div class="scroll-mouse">
+                    <div class="scroll-wheel"></div>
+                </div>
+            </a>
+        </section>
+
+        <!-- ============================== -->
+        <!-- SECTION 2: About -->
+        <!-- ============================== -->
+        <section id="about" class="section about">
+            <div class="section-bg-text" data-parallax="-0.2">SERVICES</div>
+            <div class="container">
+                <div class="section-header" data-animate="fade-up">
+                    <span class="section-tag">Наши услуги</span>
+                    <h2 class="section-title">Автоматизация,<br>которая <span class="gradient-text">ускоряет рост</span>
+                    </h2>
+                    <p class="section-desc">ITHUB — это не просто IT-компания. Это технологический партнёр, который
+                        трансформирует бизнес с помощью передовых ИИ-решений и глубокой экспертизы в автоматизации.</p>
+                </div>
+                <div class="about-selection-wrapper" data-animate="fade-up" data-delay="0.15">
+                    <div class="about-tabs" id="aboutTabs">
+                        <button class="about-tab active" data-index="0" aria-label="Интеграция">
+                            <div class="about-tab-icon">
+                                <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+                                    <path d="M16 2L2 9l14 7 14-7-14-7z" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                            <span>Интеграция</span>
+                        </button>
+                        <button class="about-tab" data-index="1" aria-label="Решения">
+                            <div class="about-tab-icon">
+                                <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+                                    <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2" />
+                                    <path d="M16 8v8l5.5 3.5" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" />
+                                </svg>
+                            </div>
+                            <span>Решения</span>
+                        </button>
+                        <button class="about-tab" data-index="2" aria-label="Оптимизация">
+                            <div class="about-tab-icon">
+                                <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+                                    <path d="M28 22v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" />
+                                    <path d="M22 12l-6 6-6-6" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                            <span>Оптимизация</span>
+                        </button>
+                        <button class="about-tab" data-index="3" aria-label="Консалтинг">
+                            <div class="about-tab-icon">
+                                <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+                                    <path d="M10 28s-2 0-2-2 2-8 8-8 8 6 8 8-2 2-2 2H10z" stroke="currentColor"
+                                        stroke-width="2" />
+                                    <circle cx="16" cy="10" r="5" stroke="currentColor" stroke-width="2" />
+                                </svg>
+                            </div>
+                            <span>Консалтинг</span>
+                        </button>
+                    </div>
+
+                    <div class="about-deck" id="aboutDeck">
+                        <div class="about-card about-deck-card active" data-deck-index="0">
+                            <span class="about-deck-card-num">01</span>
+                            <div class="about-card-icon">
+                                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                    <path d="M16 2L2 9l14 7 14-7-14-7z" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                    <path d="M2 23l14 7 14-7" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                    <path d="M2 16l14 7 14-7" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                            <h3>Интеграция под ключ</h3>
+                            <p>Мы полностью берём на себя процесс внедрения цифровых решений в ваш бизнес — от аудита до
+                                финального запуска и обучения персонала.</p>
+                        </div>
+                        <div class="about-card about-deck-card" data-deck-index="1">
+                            <span class="about-deck-card-num">02</span>
+                            <div class="about-card-icon">
+                                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                    <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2" />
+                                    <path d="M16 8v8l5.5 3.5" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" />
+                                </svg>
+                            </div>
+                            <h3>Масштабируемые решения</h3>
+                            <p>Создаём архитектуру, которая растёт вместе с вашей компанией. Никаких ограничений —
+                                только гибкость и производительность.</p>
+                        </div>
+                        <div class="about-card about-deck-card" data-deck-index="2">
+                            <span class="about-deck-card-num">03</span>
+                            <div class="about-card-icon">
+                                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                    <path d="M28 22v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" />
+                                    <path d="M22 12l-6 6-6-6" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                    <path d="M16 18V4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                                </svg>
+                            </div>
+                            <h3>Оптимизация процессов</h3>
+                            <p>Сокращаем операционные расходы за счёт автоматизации рутины. Мы высвобождаем время ваших
+                                сотрудников для творческих задач.</p>
+                        </div>
+                        <div class="about-card about-deck-card" data-deck-index="3">
+                            <span class="about-deck-card-num">04</span>
+                            <div class="about-card-icon">
+                                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                    <path d="M10 28s-2 0-2-2 2-8 8-8 8 6 8 8-2 2-2 2H10z" stroke="currentColor"
+                                        stroke-width="2" />
+                                    <circle cx="16" cy="10" r="5" stroke="currentColor" stroke-width="2" />
+                                </svg>
+                            </div>
+                            <h3>Экспертный консалтинг</h3>
+                            <p>Наши консультанты — это практики из ведущих технологических компаний, готовые предложить
+                                лучшие стратегии развития вашего бизнеса.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============================== -->
+        <!-- SECTION: Assembly -->
+        <!-- ============================== -->
+        <section id="assembly" class="section assembly">
+            <div class="section-bg-text" data-parallax="0.2">SYSTEM</div>
+            <div class="container">
+                <div class="section-header" data-animate="fade-up">
+                    <span class="section-tag">Технологии</span>
+                    <h2 class="section-title">Единый <span class="gradient-text">цифровой организм</span></h2>
+                    <p class="section-desc">Мы собираем разрозненные процессы в единую эффективную систему, работающую
+                        как часы с помощью автоматизации.</p>
+                </div>
+                <div class="assembly-canvas-container">
+                    <canvas id="assemblyCanvas"></canvas>
+                    <div class="assembly-overlay">
+                        <div class="assembly-label">SYNCING...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================== -->
+        <!-- SECTION 3: Directions -->
+        <!-- ============================== -->
+        <section id="directions" class="section directions">
+            <div class="section-bg-text" data-parallax="0.3">SOLUTIONS</div>
+            <div class="container">
+                <div class="section-header" data-animate="fade-up">
+                    <span class="section-tag">Наши компетенции</span>
+                    <h2 class="section-title">Цифровые<br><span class="gradient-text">решения</span></h2>
+                    <p class="section-desc">Пять ключевых направлений разработки, которые обеспечат вашему бизнесу
+                        технологическое превосходство.</p>
+                </div>
+                <div class="directions-grid">
+                    <!-- Frontend -->
+                    <div class="direction-card" data-animate="fade-up" data-delay="0.1">
+                        <div class="direction-card-glow"></div>
+                        <div class="direction-icon">
+                            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                                <rect x="3" y="5" width="34" height="26" rx="3" stroke="currentColor"
+                                    stroke-width="2" />
+                                <path d="M3 12h34" stroke="currentColor" stroke-width="2" />
+                                <circle cx="8" cy="8.5" r="1.5" fill="currentColor" />
+                                <circle cx="13" cy="8.5" r="1.5" fill="currentColor" />
+                                <circle cx="18" cy="8.5" r="1.5" fill="currentColor" />
+                                <path d="M12 20l-4 4 4 4M22 20l4 4-4 4M18 18l-2 12" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M10 35h20" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <h3 class="direction-title"><span class="scramble-text">Frontend Solutions</span></h3>
+                        <p class="direction-desc">React, Vue, Angular. Разработка интерфейсов, которые увеличивают
+                            конверсию и лояльность клиентов.</p>
+                        <ul class="direction-tags">
+                            <li>HTML/CSS</li>
+                            <li>JavaScript</li>
+                            <li>React</li>
+                            <li>TypeScript</li>
+                        </ul>
+                        <div class="direction-arrow">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M7 17L17 7M17 7H7M17 7v10" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Backend -->
+                    <div class="direction-card" data-animate="fade-up" data-delay="0.15">
+                        <div class="direction-card-glow"></div>
+                        <div class="direction-icon">
+                            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                                <rect x="8" y="4" width="24" height="8" rx="2" stroke="currentColor" stroke-width="2" />
+                                <rect x="8" y="16" width="24" height="8" rx="2" stroke="currentColor"
+                                    stroke-width="2" />
+                                <rect x="8" y="28" width="24" height="8" rx="2" stroke="currentColor"
+                                    stroke-width="2" />
+                                <circle cx="14" cy="8" r="1.5" fill="currentColor" />
+                                <circle cx="14" cy="20" r="1.5" fill="currentColor" />
+                                <circle cx="14" cy="32" r="1.5" fill="currentColor" />
+                                <path d="M26 8h2M26 20h2M26 32h2" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <h3 class="direction-title"><span class="scramble-text">Backend</span></h3>
+                        <p class="direction-desc">Python, Node.js, Go. Проектируй архитектуру, которая выдерживает
+                            миллионы запросов.</p>
+                        <ul class="direction-tags">
+                            <li>Python</li>
+                            <li>Node.js</li>
+                            <li>SQL</li>
+                            <li>Docker</li>
+                        </ul>
+                        <div class="direction-arrow">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M7 17L17 7M17 7H7M17 7v10" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- UI/UX -->
+                    <div class="direction-card" data-animate="fade-up" data-delay="0.2">
+                        <div class="direction-card-glow"></div>
+                        <div class="direction-icon">
+                            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                                <circle cx="20" cy="20" r="16" stroke="currentColor" stroke-width="2" />
+                                <path d="M20 8a12 12 0 010 24" stroke="currentColor" stroke-width="2" />
+                                <circle cx="20" cy="20" r="4" stroke="currentColor" stroke-width="2" />
+                                <path d="M20 4v4M20 32v4M4 20h4M32 20h4" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <h3 class="direction-title"><span class="scramble-text">UI/UX Дизайн</span></h3>
+                        <p class="direction-desc">Figma, Adobe XD. Проектируй пользовательский опыт, который влюбляет в
+                            продукт.</p>
+                        <ul class="direction-tags">
+                            <li>Figma</li>
+                            <li>Прототипы</li>
+                            <li>Исследования</li>
+                            <li>Дизайн-системы</li>
+                        </ul>
+                        <div class="direction-arrow">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M7 17L17 7M17 7H7M17 7v10" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Mobile -->
+                    <div class="direction-card" data-animate="fade-up" data-delay="0.25">
+                        <div class="direction-card-glow"></div>
+                        <div class="direction-icon">
+                            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                                <rect x="10" y="2" width="20" height="36" rx="4" stroke="currentColor"
+                                    stroke-width="2" />
+                                <path d="M10 8h20M10 30h20" stroke="currentColor" stroke-width="2" />
+                                <circle cx="20" cy="33" r="1.5" fill="currentColor" />
+                                <path d="M17 5h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <h3 class="direction-title"><span class="scramble-text">Mobile</span></h3>
+                        <p class="direction-desc">Swift, Kotlin, Flutter. Разрабатывай приложения для миллиардов
+                            пользователей.</p>
+                        <ul class="direction-tags">
+                            <li>Swift</li>
+                            <li>Kotlin</li>
+                            <li>Flutter</li>
+                            <li>React Native</li>
+                        </ul>
+                        <div class="direction-arrow">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M7 17L17 7M17 7H7M17 7v10" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- AI -->
+                    <div class="direction-card" data-animate="fade-up" data-delay="0.3">
+                        <div class="direction-card-glow"></div>
+                        <div class="direction-icon">
+                            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                                <circle cx="20" cy="10" r="4" stroke="currentColor" stroke-width="2" />
+                                <circle cx="10" cy="30" r="4" stroke="currentColor" stroke-width="2" />
+                                <circle cx="30" cy="30" r="4" stroke="currentColor" stroke-width="2" />
+                                <path d="M18 13l-6 14M22 13l6 14M12 28h16" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" />
+                                <circle cx="20" cy="22" r="2" fill="currentColor" />
+                            </svg>
+                        </div>
+                        <h3 class="direction-title"><span class="scramble-text">AI & Data Science</span></h3>
+                        <p class="direction-desc">TensorFlow, PyTorch. Обучай модели, которые меняют правила игры в
+                            бизнесе.</p>
+                        <ul class="direction-tags">
+                            <li>Python</li>
+                            <li>ML</li>
+                            <li>Neural Networks</li>
+                            <li>Analytics</li>
+                        </ul>
+                        <div class="direction-arrow">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M7 17L17 7M17 7H7M17 7v10" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================== -->
+        <!-- SECTION: Projects (Carousel) -->
+        <!-- ============================== -->
+        <section id="projects" class="section projects">
+            <div class="section-bg-text" data-parallax="0.2">STUDENTS</div>
+            <div class="container">
+                <div class="section-header" data-animate="fade-up">
+                    <span class="section-tag">Экосистема</span>
+                    <h2 class="section-title">Проекты наших<br><span class="gradient-text">студентов</span></h2>
+                    <p class="section-desc">От мобильных приложений до сложных AI-систем — посмотрите, что создают наши
+                        студенты в процессе обучения.</p>
+                </div>
+
+                <div class="projects-carousel-wrapper" data-animate="fade-up" data-delay="0.2">
+                    <div class="swiper projects-swiper">
+                        <div class="swiper-wrapper">
+                            <!-- Project 1 -->
+                            <div class="swiper-slide">
+                                <div class="project-card">
+                                    <div class="project-card-image"
+                                        style="background: linear-gradient(135deg, #0080FF 0%, #00F2FF 100%);">
+                                        <div class="project-card-tag">Mobile</div>
+                                    </div>
+                                    <div class="project-card-content">
+                                        <h3>HealthTrack AI</h3>
+                                        <p>Приложение для мониторинга здоровья с использованием нейросетей для анализа
+                                            симптомов.</p>
+                                        <a href="#" class="btn btn-outline btn-sm">Подробнее</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Project 2 -->
+                            <div class="swiper-slide">
+                                <div class="project-card">
+                                    <div class="project-card-image"
+                                        style="background: linear-gradient(135deg, #9D00FF 0%, #FF00E5 100%);">
+                                        <div class="project-card-tag">Frontend</div>
+                                    </div>
+                                    <div class="project-card-content">
+                                        <h3>CyberMarket</h3>
+                                        <p>Высокопроизводительный маркетплейс с 3D-просмотром товаров и мгновенной
+                                            оплатой.</p>
+                                        <a href="#" class="btn btn-outline btn-sm">Подробнее</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Project 3 -->
+                            <div class="swiper-slide">
+                                <div class="project-card">
+                                    <div class="project-card-image"
+                                        style="background: linear-gradient(135deg, #00FF88 0%, #0080FF 100%);">
+                                        <div class="project-card-tag">AI</div>
+                                    </div>
+                                    <div class="project-card-content">
+                                        <h3>SmartCity Bot</h3>
+                                        <p>Система автоматизации городских служб на основе анализа больших данных.</p>
+                                        <a href="#" class="btn btn-outline btn-sm">Подробнее</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Project 4 -->
+                            <div class="swiper-slide">
+                                <div class="project-card">
+                                    <div class="project-card-image"
+                                        style="background: linear-gradient(135deg, #FF9500 0%, #FF0055 100%);">
+                                        <div class="project-card-tag">UI/UX</div>
+                                    </div>
+                                    <div class="project-card-content">
+                                        <h3>Financier UI</h3>
+                                        <p>Дизайн-система для банковского приложения нового поколения, ориентированная
+                                            на Gen Z.</p>
+                                        <a href="#" class="btn btn-outline btn-sm">Подробнее</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Project 5 -->
+                            <div class="swiper-slide">
+                                <div class="project-card">
+                                    <div class="project-card-image"
+                                        style="background: linear-gradient(135deg, #00F2FF 0%, #9D00FF 100%);">
+                                        <div class="project-card-tag">Backend</div>
+                                    </div>
+                                    <div class="project-card-content">
+                                        <h3>SecureCloud</h3>
+                                        <p>Протокол зашифрованного хранения данных с распределенной архитектурой.</p>
+                                        <a href="#" class="btn btn-outline btn-sm">Подробнее</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Navigation -->
+                        <div class="projects-nav">
+                            <div class="projects-swiper-prev"
+                                style="cursor:pointer; position:absolute; left:-60px; top:50%; transform:translateY(-50%); z-index:10;">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M15 18l-6-6 6-6" />
+                                </svg>
+                            </div>
+                            <div class="projects-swiper-next"
+                                style="cursor:pointer; position:absolute; right:-60px; top:50%; transform:translateY(-50%); z-index:10;">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M9 18l6-6-6-6" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="swiper-pagination projects-pagination"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================== -->
+        <!-- SECTION 4: Stats -->
+        <!-- ============================== -->
+        <section id="stats" class="section stats">
+            <div class="section-bg-text" data-parallax="-0.15">NUMBERS</div>
+            <div class="stats-bg">
+                <div class="stats-gradient"></div>
+            </div>
+            <div class="container">
+                <div class="section-header" data-animate="fade-up">
+                    <span class="section-tag section-tag--light">Почему ITHUB</span>
+                    <h2 class="section-title section-title--light">Цифры, которые<br><span class="gradient-text">говорят
+                            сами</span></h2>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card" data-animate="fade-up" data-delay="0.1" data-stat-text="2000+">
+                        <div class="stat-number-wrap">
+                            <canvas class="stat-particles-canvas" aria-hidden="true"></canvas>
+                            <div class="stat-number" data-count="2000">0</div>
+                            <div class="stat-suffix">+</div>
+                        </div>
+                        <div class="stat-label">Выпускников</div>
+                        <div class="stat-desc">уже строят карьеру в IT</div>
+                    </div>
+                    <div class="stat-card" data-animate="fade-up" data-delay="0.2" data-stat-text="95%">
+                        <div class="stat-number-wrap">
+                            <canvas class="stat-particles-canvas" aria-hidden="true"></canvas>
+                            <div class="stat-number" data-count="95">0</div>
+                            <div class="stat-suffix">%</div>
+                        </div>
+                        <div class="stat-label">Трудоустройство</div>
+                        <div class="stat-desc">в течение 3 месяцев</div>
+                    </div>
+                    <div class="stat-card" data-animate="fade-up" data-delay="0.3" data-stat-text="50+">
+                        <div class="stat-number-wrap">
+                            <canvas class="stat-particles-canvas" aria-hidden="true"></canvas>
+                            <div class="stat-number" data-count="50">0</div>
+                            <div class="stat-suffix">+</div>
+                        </div>
+                        <div class="stat-label">Компаний-партнёров</div>
+                        <div class="stat-desc">Яндекс, VK, Сбер, Тинькофф</div>
+                    </div>
+                    <div class="stat-card" data-animate="fade-up" data-delay="0.4" data-stat-text="15">
+                        <div class="stat-number-wrap">
+                            <canvas class="stat-particles-canvas" aria-hidden="true"></canvas>
+                            <div class="stat-number" data-count="15">0</div>
+                            <div class="stat-suffix"></div>
+                        </div>
+                        <div class="stat-label">Лет опыта</div>
+                        <div class="stat-desc">в IT-образовании</div>
+                    </div>
+                </div>
+                <div class="stats-features" data-animate="fade-up" data-delay="0.5">
+
+                    <div class="stat-card" data-animate="fade-up" data-delay="0.1" data-stat-text="500+">
+                        <canvas class="stat-particles-canvas"></canvas>
+                        <div class="stat-content">
+                            <div class="stat-number" data-count="500">0</div>
+                            <div class="stat-label">Реализованных проектов</div>
+                        </div>
+                    </div>
+                    <div class="stat-card" data-animate="fade-up" data-delay="0.2" data-stat-text="40%">
+                        <canvas class="stat-particles-canvas"></canvas>
+                        <div class="stat-content">
+                            <div class="stat-number" data-count="40">0</div>
+                            <div class="stat-label">Средний рост эффективности</div>
+                        </div>
+                    </div>
+                    <div class="stat-card" data-animate="fade-up" data-delay="0.3" data-stat-text="24/7">
+                        <canvas class="stat-particles-canvas"></canvas>
+                        <div class="stat-content">
+                            <div class="stat-number" data-count="24">0</div>
+                            <div class="stat-label">Поддержка систем</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================== -->
+        <!-- SECTION 5: Gallery (Achievements) -->
+        <!-- ============================== -->
+        <section id="gallery" class="section gallery">
+            <div class="container">
+                <div class="section-header" data-animate="fade-up">
+                    <span class="section-tag">Достижения</span>
+                    <h2 class="section-title">Наши<br><span class="gradient-text">достижения</span></h2>
+                </div>
+            </div>
+            <div class="gallery-scroll" data-animate="fade-up" data-delay="0.2">
+                <div class="gallery-track">
+                    <div class="gallery-card">
+                        <div class="gallery-card-img"
+                            style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <div class="gallery-card-overlay">
+                                <span class="gallery-card-year">2025</span>
+                            </div>
+                        </div>
+                        <div class="gallery-card-body">
+                            <h4>Хакатон DigitalBreak</h4>
+                            <p>1 место в стране среди 200+ команд</p>
+                        </div>
+                    </div>
+                    <div class="gallery-card">
+                        <div class="gallery-card-img"
+                            style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            <div class="gallery-card-overlay">
+                                <span class="gallery-card-year">2024</span>
+                            </div>
+                        </div>
+                        <div class="gallery-card-body">
+                            <h4>WorldSkills Russia</h4>
+                            <p>Золото в компетенции «Веб-разработка»</p>
+                        </div>
+                    </div>
+                    <div class="gallery-card">
+                        <div class="gallery-card-img"
+                            style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            <div class="gallery-card-overlay">
+                                <span class="gallery-card-year">2024</span>
+                            </div>
+                        </div>
+                        <div class="gallery-card-body">
+                            <h4>Лучший IT-колледж</h4>
+                            <p>Признание Минцифры России</p>
+                        </div>
+                    </div>
+                    <div class="gallery-card">
+                        <div class="gallery-card-img"
+                            style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                            <div class="gallery-card-overlay">
+                                <span class="gallery-card-year">2023</span>
+                            </div>
+                        </div>
+                        <div class="gallery-card-body">
+                            <h4>Партнёрство с Яндекс</h4>
+                            <p>Совместные образовательные программы</p>
+                        </div>
+                    </div>
+                    <div class="gallery-card">
+                        <div class="gallery-card-img"
+                            style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                            <div class="gallery-card-overlay">
+                                <span class="gallery-card-year">2023</span>
+                            </div>
+                        </div>
+                        <div class="gallery-card-body">
+                            <h4>Олимпиада НТИ</h4>
+                            <p>Призёры в направлении AI & BigData</p>
+                        </div>
+                    </div>
+                    <div class="gallery-card">
+                        <div class="gallery-card-img"
+                            style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);">
+                            <div class="gallery-card-overlay">
+                                <span class="gallery-card-year">2022</span>
+                            </div>
+                        </div>
+                        <div class="gallery-card-body">
+                            <h4>Открытие нового кампуса</h4>
+                            <p>Современное пространство на 1000 студентов</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================== -->
+        <!-- SECTION 6: Reviews -->
+        <!-- ============================== -->
+        <section id="reviews" class="section reviews">
+            <div class="section-bg-text" data-parallax="-0.2">TESTIMONIALS</div>
+            <div class="container">
+                <div class="section-header" data-animate="fade-up">
+                    <span class="section-tag">Отзывы</span>
+                    <h2 class="section-title">Что говорят <span class="gradient-text">наши партнёры</span></h2>
+                    <p class="section-desc">Доверие лидеров рынка — наша главная награда.</p>
+                </div>
+
+                <div class="reviews-slider-wrap" data-animate="fade-up" data-delay="0.15">
+                    <div class="swiper reviews-swiper">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide">
+                                <div class="review-card">
+                                    <div class="review-stars">★★★★★</div>
+                                    <p class="review-text">«ITHUB полностью изменил наши бизнес-процессы.
+                                        Мы внедрили ИИ-агентов в отдел продаж, и теперь 70% рутинных задач решаются
+                                        автоматически. Эффективность выросла в полтора раза за полгода.»</p>
+                                    <div class="review-author">
+                                        <div class="review-avatar"
+                                            style="background: linear-gradient(135deg, #667eea, #764ba2);">А</div>
+                                        <div>
+                                            <div class="review-name">Александр Морозов</div>
+                                            <div class="review-role">CEO, TechForward</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="review-card">
+                                    <div class="review-stars">★★★★★</div>
+                                    <p class="review-text">«Наша компания искала надёжного партнёра для цифровой
+                                        трансформации. Команда ITHUB разработала для нас ERP-систему, которая объединила
+                                        все филиалы в единую сеть. Рекомендую как профи своего дела.»</p>
+                                    <div class="review-author">
+                                        <div class="review-avatar"
+                                            style="background: linear-gradient(135deg, #f093fb, #f5576c);">М</div>
+                                        <div>
+                                            <div class="review-name">Марина Козлова</div>
+                                            <div class="review-role">Операционный директор GlobalLogistics</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="review-card">
+                                    <div class="review-stars">★★★★★</div>
+                                    <p class="review-text">«Атмосфера инноваций и профессионализма. Быстро
+                                        поняли наши требования, предложили несколько вариантов оптимизации и реализовали
+                                        лучший. Результат превзошёл ожидания.»</p>
+                                    <div class="review-author">
+                                        <div class="review-avatar"
+                                            style="background: linear-gradient(135deg, #4facfe, #00f2fe);">Д</div>
+                                        <div>
+                                            <div class="review-name">Дмитрий Петров</div>
+                                            <div class="review-role">CTO, FinSpark</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="review-card">
+                                    <div class="review-stars">★★★★★</div>
+                                    <p class="review-text">«ITHUB — это про результат и качество. Их AI-решения
+                                        позволили нам сократить издержки на логистику на 25%. Это не просто софт, это
+                                        реальное конкурентное преимущество.»</p>
+                                    <div class="review-author">
+                                        <div class="review-avatar"
+                                            style="background: linear-gradient(135deg, #43e97b, #38f9d7);">Е</div>
+                                        <div>
+                                            <div class="review-name">Елена Сидорова</div>
+                                            <div class="review-role">Владелец сети ритейла</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-pagination"></div>
+                    </div>
+                    <div class="reviews-nav">
+                        <button class="reviews-btn reviews-btn-prev" aria-label="Предыдущий отзыв">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M19 12H5M5 12l7 7M5 12l7-7" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                        <button class="reviews-btn reviews-btn-next" aria-label="Следующий отзыв">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M5 12h14M19 12l-7 7M19 12l-7-7" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================== -->
+        <!-- SECTION 7: Apply Form -->
+        <!-- ============================== -->
+        <section id="apply" class="section apply">
+            <div class="apply-bg">
+                <div class="apply-gradient"></div>
+            </div>
+            <div class="container">
+                <div class="apply-wrapper" data-animate="fade-up">
+                    <div class="apply-info">
+                        <span class="section-tag section-tag--light">Свяжитесь с нами</span>
+                        <h2 class="section-title section-title--light" style="text-align:left;">Начни трансформацию<br>
+                            <span class="gradient-text">вашего бизнеса</span>
+                        </h2>
+                        <p class="apply-desc">Оставьте заявку на бесплатный аудит ваших процессов. Мы проанализируем
+                            ваши
+                            задачи и предложим оптимальный путь автоматизации.</p>
+                        <div class="apply-features">
+                            <div class="apply-feature">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                <span>Бесплатный аудит и консалтинг</span>
+                            </div>
+                            <div class="apply-feature">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                <span>Расчёт ROI и сроков внедрения</span>
+                            </div>
+                            <div class="apply-feature">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                <span>Индивидуальная стратегия развития</span>
+                            </div>
+                        </div>
+                    </div>
+                    <form class="apply-form" id="applyForm" novalidate>
+                        <div class="form-group">
+                            <label for="formName" class="form-label">Ваше имя</label>
+                            <input type="text" id="formName" class="form-input" placeholder="Имя или название компании"
+                                required autocomplete="name">
+                            <span class="form-error" id="nameError">Пожалуйста, введите ваше имя</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="formPhone" class="form-label">Телефон для связи</label>
+                            <input type="tel" id="formPhone" class="form-input" placeholder="+7 (___) ___-__-__"
+                                required autocomplete="tel">
+                            <span class="form-error" id="phoneError">Введите корректный номер телефона</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="formDirection" class="form-label">Интересующее решение</label>
+                            <select id="formDirection" class="form-input form-select" required>
+                                <option value="" disabled selected>Выберите область</option>
+                                <option value="automation">Автоматизация процессов</option>
+                                <option value="ai">Внедрение AI и нейросетей</option>
+                                <option value="dev">Разработка ПО / Мобильных приложений</option>
+                                <option value="analytics">Аналитика данных и BI</option>
+                                <option value="audit">Цифровой аудит и консалтинг</option>
+                            </select>
+                            <span class="form-error" id="directionError">Выберите интересующее направление</span>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg btn-full" id="submitBtn">
+                            <span>Обсудить проект</span>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M4.167 10h11.666M10 4.167L15.833 10 10 15.833" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                        <!-- Success message -->
+                        <div class="form-success" id="formSuccess">
+                            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                                <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2" />
+                                <path d="M14 24l7 7 13-13" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <h3>Заявка принята!</h3>
+                            <p>Наш эксперт свяжется с вами в течение рабочего дня</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================== -->
+        <!-- SECTION 8: Footer -->
+        <!-- ============================== -->
+        <footer id="footer" class="footer">
+            <div class="container">
+                <div class="footer-top">
+                    <div class="footer-brand">
+                        <span class="nav-logo-text footer-logo">IT<span class="accent">HUB</span></span>
+                        <p class="footer-tagline">Лидеры цифровой трансформации.<br>Создаём технологии, которые делают
+                            ваш бизнес сильнее.</p>
+                        <div class="footer-socials">
+                            <a href="#" class="social-link" aria-label="Telegram">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                    <path d="M21 3L1 11l7 2.5M21 3l-5 18-8-7.5M21 3L8 13.5m0 0V21l4-4.5"
+                                        stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+                            </a>
+                            <a href="#" class="social-link" aria-label="LinkedIn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                    <path
+                                        d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"
+                                        stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                    <circle cx="4" cy="4" r="2" stroke="currentColor" stroke-width="1.5"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </a>
+                            <a href="#" class="social-link" aria-label="YouTube">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                    <path
+                                        d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29.94 29.94 0 001 12a29.94 29.94 0 00.46 5.58 2.78 2.78 0 001.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2A29.94 29.94 0 0023 12a29.94 29.94 0 00-.46-5.58z"
+                                        stroke="currentColor" stroke-width="1.5" />
+                                    <path d="M9.75 15.02l5.75-3.27-5.75-3.27v6.54z" stroke="currentColor"
+                                        stroke-width="1.5" stroke-linejoin="round" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="footer-links-group">
+                        <h4>Навигация</h4>
+                        <ul>
+                            <li><a href="#about">Услуги</a></li>
+                            <li><a href="#directions">Решения</a></li>
+                            <li><a href="#stats">Экспертиза</a></li>
+                            <li><a href="#gallery">Кейсы</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links-group">
+                        <h4>Решения</h4>
+                        <ul>
+                            <li><a href="#directions">AI & Analytics</a></li>
+                            <li><a href="#directions">ERP Systems</a></li>
+                            <li><a href="#directions">Mobile Dev</a></li>
+                            <li><a href="#directions">Cloud Infra</a></li>
+                            <li><a href="#directions">Cybersecurity</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links-group">
+                        <h4>Контакты</h4>
+                        <ul>
+                            <li><a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+                            <li><a href="mailto:solutions@ithub.ru">solutions@ithub.ru</a></li>
+                            <li><span>г. Москва, ул. Технологическая, 42</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2026 ITHUB Solutions. Все права защищены.</p>
+                    <div class="footer-bottom-links">
+                        <a href="#">Политика конфиденциальности</a>
+                        <a href="#">Условия использования</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </div><!-- /smooth-wrapper -->
+
+    <!-- ============================== -->
+    <!-- AI Robot Assistant Widget -->
+    <!-- ============================== -->
+    <div id="robotAssistant" class="robot-assistant">
+        <!-- Robot Button -->
+        <button class="robot-btn" id="robotBtn" aria-label="Открыть AI помощника">
+            <div class="robot-btn-glow"></div>
+            <div class="robot-btn-rings">
+                <div class="robot-ring ring-1"></div>
+                <div class="robot-ring ring-2"></div>
+            </div>
+            <svg class="robot-face" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Head -->
+                <rect x="10" y="15" width="60" height="50" rx="12" fill="rgba(0,128,255,0.15)"
+                    stroke="rgba(0,180,255,0.8)" stroke-width="2" />
+                <!-- Antenna -->
+                <line x1="40" y1="15" x2="40" y2="5" stroke="rgba(0,180,255,0.8)" stroke-width="2"
+                    stroke-linecap="round" />
+                <circle cx="40" cy="4" r="3" fill="#00b4ff" class="robot-antenna-dot" />
+                <!-- Eyes -->
+                <g class="robot-eyes">
+                    <circle class="robot-eye robot-eye-left" cx="28" cy="35" r="6" fill="#00e5ff" />
+                    <circle class="robot-eye robot-eye-right" cx="52" cy="35" r="6" fill="#00e5ff" />
+                    <!-- Pupils -->
+                    <circle class="robot-pupil robot-pupil-left" cx="28" cy="35" r="2.5" fill="#0a0e1a" />
+                    <circle class="robot-pupil robot-pupil-right" cx="52" cy="35" r="2.5" fill="#0a0e1a" />
+                </g>
+                <!-- Mouth (changes with emotion) -->
+                <path class="robot-mouth" d="M28 50 Q40 58 52 50" stroke="#00e5ff" stroke-width="2.5"
+                    stroke-linecap="round" fill="none" />
+                <!-- Cheeks (blush for happy) -->
+                <circle class="robot-cheek robot-cheek-left" cx="18" cy="45" r="4" fill="rgba(255,100,150,0)" />
+                <circle class="robot-cheek robot-cheek-right" cx="62" cy="45" r="4" fill="rgba(255,100,150,0)" />
+            </svg>
+            <div class="robot-btn-label">AI</div>
+        </button>
+
+        <!-- Chat Panel -->
+        <div class="robot-chat" id="robotChat">
+            <div class="robot-chat-header">
+                <div class="robot-chat-header-left">
+                    <div class="robot-chat-avatar">
+                        <svg viewBox="0 0 40 40" fill="none">
+                            <rect x="5" y="8" width="30" height="24" rx="6" fill="rgba(0,128,255,0.2)" stroke="#00b4ff"
+                                stroke-width="1.5" />
+                            <circle cx="15" cy="18" r="3" fill="#00e5ff" />
+                            <circle cx="25" cy="18" r="3" fill="#00e5ff" />
+                            <path d="M14 26 Q20 30 26 26" stroke="#00e5ff" stroke-width="1.5" stroke-linecap="round"
+                                fill="none" />
+                            <line x1="20" y1="8" x2="20" y2="3" stroke="#00b4ff" stroke-width="1.5" />
+                            <circle cx="20" cy="2" r="1.5" fill="#00b4ff" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="robot-chat-name">ITHUB AI Помощник</div>
+                        <div class="robot-chat-status" id="robotStatus">
+                            <span class="status-dot"></span>Онлайн
+                        </div>
+                    </div>
+                </div>
+                <button class="robot-chat-close" id="robotChatClose" aria-label="Закрыть чат">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+            <div class="robot-chat-messages" id="robotMessages">
+                <div class="robot-msg robot-msg-bot">
+                    <div class="robot-msg-content">
+                        Привет! 👋 Я AI-помощник ITHUB. Задай мне любой вопрос об обучении, направлениях или
+                        поступлении!
+                    </div>
+                </div>
+            </div>
+            <div class="robot-chat-input-wrap">
+                <input type="text" class="robot-chat-input" id="robotInput" placeholder="Напишите ваш вопрос..."
+                    autocomplete="off" />
+                <button class="robot-chat-send" id="robotSend" aria-label="Отправить">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M3 10l14-7-7 14v-7H3z" fill="currentColor" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
